@@ -1,0 +1,97 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+}
+
+header {
+  background: linear-gradient(90deg, #004aad, #0078ff);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 1.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.bike-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+.bike-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+.bike-card:hover {
+  transform: translateY(-6px);
+}
+
+.bike-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.bike-info h3 {
+  margin: 10px 0 5px;
+  color: #222;
+  font-size: 1.1rem;
+}
+
+.price {
+  color: #e91e63;
+  font-weight: bold;
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+select,
+button {
+  width: 85%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+button {
+  background: #004aad;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #003580;
+}
+
+footer {
+  background: #004aad;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  header {
+    font-size: 1.3rem;
+  }
+
+  .bike-card img {
+    height: 150px;
+  }
+}
