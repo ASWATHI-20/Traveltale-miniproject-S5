@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu Travel Guide</title>
+<style>
+  /* ====== Global Styles ====== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+    color: #222;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ====== Navbar ====== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 40px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    z-index: 1000;
+  }
+  .navbar .logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .logo span { color: #e74c3c; }
+
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    position: relative;
+  }
+  .navbar ul li {
+    position: relative;
+  }
+  .navbar ul li a {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+  }
+  .navbar ul li a:hover,
+  .navbar ul li a.active {
+    background: #ffece9;
+    color: #e74c3c;
+  }
+
+  /* ====== Dropdown Styles ====== */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    top: 40px;
+    left: 0;
+    min-width: 180px;
+    z-index: 999;
+    padding: 10px 0;
+  }
+  .dropdown-content a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: background 0.3s;
+  }
+  .dropdown-content a:hover {
+    background: #ffece9;
+    color: #e74c3c;
+  }
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  /* ====== Hero Section ====== */
+  .hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: #ff5722; }
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  /* Buttons */
+  .btn-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .btn-primary {
+    background: linear-gradient(45deg, #ff5722, #ff8a65);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(45deg, #e64a19, #ff7043);
+    transform: translateY(-3px);
+  }
+  .btn-secondary {
+    background: white;
+    color: #333;
+    border: 2px solid #ddd;
+  }
+  .btn-secondary:hover {
+    background: #f4f4f4;
+    transform: translateY(-3px);
+  }
+
+  /* ====== Footer ====== */
+  footer {
+    background: #222;
+    color: #ddd;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+  }
+  footer a {
+    color: #ff7043;
+    margin: 0 10px;
+    transition: color 0.3s;
+  }
+  footer a:hover { color: white; }
+</style>
+</head>
+<body>
+
+<!-- ====== Navbar ====== -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <span>📸</span> Tamil <span>Nadu</span>
+  </div>
+  <ul>
+    <li><a href="home.html" class="active">Home</a></li>
+    <li><a href="destination.html">Destinations</a></li>
+    <li><a href="chatboat.html">AI Guide</a></li>
+
+    <!-- Dropdown Menu -->
+    <li class="dropdown">
+      <a href="javascript:void(0)">Services ▼</a>
+      <div class="dropdown-content">
+        <a href="weather.html">Weather</a>
+        <a href="carrental.html">Car Rentals</a>
+        <a href="hotel.html">Hotel Booking</a>
+        <a href="bike.html">Bike Rentals</a>
+        <a href="hospital.html">Hospital</a>
+        <a href="shortestpath.html">Shortest Path</a>
+      </div>
+    </li>
+
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ====== Hero Section ====== -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Discover the <br><span>Soul of Tamil Nadu</span></h1>
+    <p>From ancient temples to misty hill stations, embark on a journey through Tamil Nadu's rich cultural heritage and breathtaking landscapes</p>
+    <div class="btn-container">
+      <button class="btn btn-primary" onclick="scrollToSection('destinations')">Explore Destinations</button>
+      <button class="btn btn-secondary" onclick="scrollToSection('ai-guide')">Ask AI Guide</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer id="contact">
+  <p>© 2025 Tamil Nadu Travel Guide | Built with ❤</p>
+  <p>
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a> |
+    <a href="#">Twitter</a>
+  </p>
+</footer>
+
+<script>
+  // Smooth scroll
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

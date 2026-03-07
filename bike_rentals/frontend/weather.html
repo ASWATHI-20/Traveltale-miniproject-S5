@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamil Nadu Hourly Weather</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .weather-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 650px;
+      text-align: center;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #0078ff;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+
+    .forecast {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .hour {
+      background: #f0f4ff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .hour h4 {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .hour p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .hour img {
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-box">
+    <h2>🌦 Tamil Nadu Hourly Weather Forecast</h2>
+    <input id="city" placeholder="Enter Tamil Nadu city (e.g. Madurai)" />
+    <button onclick="getHourlyForecast()">Get Hourly Forecast</button>
+    <div class="forecast" id="forecast"></div>
+  </div>
+
+  <script>
+    const API_KEY = "2aae5404e75c40b3a8860446251109"; // Replace with your real WeatherAPI key
+
+    async function getHourlyForecast() {
+      const city = document.getElementById("city").value.trim();
+      const forecastDiv = document.getElementById("forecast");
+      forecastDiv.innerHTML = "";
+
+      if (!city) {
+        alert("Please enter a Tamil Nadu city name");
+        return;
+      }
+
+      try {
+        // Step 1: Fetch forecast from WeatherAPI
+        const url = `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${encodeURIComponent(
+          city + ", Tamil Nadu, India"
+        )}&days=1&aqi=no&alerts=no`;
+
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Unable to fetch weather data.");
+        const data = await res.json();
+
+        if (!data.forecast || !data.forecast.forecastday) {
+          forecastDiv.textContent = "Weather data not available.";
+          return;
+        }
+
+        // Step 2: Build forecast cards
+        let forecastHtml = "";
+        data.forecast.forecastday[0].hour.forEach((hour) => {
+          const time = new Date(hour.time).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          const temp = hour.temp_c;
+          const condition = hour.condition.text;
+          const icon = hour.condition.icon;
+
+          forecastHtml += `
+            <div class="hour">
+              <h4>${time}</h4>
+              <p>🌡️ ${temp} °C</p>
+              <p><img src="https:${icon}" alt="icon" width="30"> ${condition}</p>
+            </div>
+          `;
+        });
+
+        forecastDiv.innerHTML = forecastHtml;
+      } catch (err) {
+        forecastDiv.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

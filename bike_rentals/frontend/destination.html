@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Nadu Travel Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #3B82F6;
+      --secondary-orange: #F97316;
+      --dark-text: #1F2937;
+      --light-text: #4B5563;
+      --background-light: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --border-light: #E5E7EB;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background-light);
+      margin: 0;
+      padding: 0;
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+
+    /* ---------------------- */
+    /* NAVIGATION BAR */
+    /* ---------------------- */
+    .navbar {
+      background-color: var(--card-bg);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5em;
+      color: var(--dark-text);
+      text-decoration: none;
+    }
+
+    .navbar-brand img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 8px;
+    }
+
+    .navbar-nav {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      margin-left: 30px;
+    }
+
+    .nav-link {
+      color: var(--light-text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link i {
+      margin-right: 8px;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(var(--primary-blue), 0.1);
+      color: var(--primary-blue);
+    }
+
+    .nav-link.active {
+      background-color: var(--primary-blue);
+      color: var(--card-bg);
+    }
+
+    .nav-link.active.destinations {
+        background-color: var(--secondary-orange);
+        color: var(--card-bg);
+    }
+
+
+    /* ---------------------- */
+    /* HERO / HEADER SECTION */
+    /* ---------------------- */
+    .hero-section {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background-color: var(--background-light);
+    }
+
+    .hero-section h1 {
+      font-size: 3.5em;
+      font-weight: 700;
+      color: var(--dark-text);
+      margin-bottom: 10px;
+    }
+
+    .hero-section p {
+      font-size: 1.2em;
+      color: var(--light-text);
+      margin-bottom: 30px;
+    }
+
+    /* ---------------------- */
+    /* SEARCH AND FILTER BAR */
+    /* ---------------------- */
+    .search-filter-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex-grow: 1;
+      max-width: 400px;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--light-text);
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 12px 12px 12px 45px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 1em;
+      color: var(--dark-text);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    #search-input::placeholder {
+      color: var(--light-text);
+    }
+
+    #search-input:focus {
+      border-color: var(--primary-blue);
+    }
+
+    .filter-dropdown-wrapper {
+      position: relative;
+    }
+
+    .filter-dropdown-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-light);
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1em;
+      color: var(--light-text);
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .filter-dropdown-btn:hover {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+    
+    .filter-dropdown-btn.active-filter {
+        border-color: var(--primary-blue);
+        color: var(--primary-blue);
+    }
+
+    .filter-dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: var(--card-bg);
+      min-width: 180px;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      z-index: 1;
+      border-radius: 8px;
+      margin-top: 10px;
+      right: 0;
+      list-style: none;
+      padding: 10px 0;
+    }
+
+    .filter-dropdown-content.show {
+      display: block;
+    }
+
+    .filter-dropdown-content li {
+      padding: 10px 20px;
+      cursor: pointer;
+      color: var(--dark-text);
+      transition: background-color 0.2s;
+    }
+
+    .filter-dropdown-content li:hover {
+      background-color: var(--background-light);
+    }
+
+    .filter-dropdown-content li.selected {
+        background-color: var(--primary-blue);
+        color: var(--card-bg);
+    }
+
+    /* ---------------------- */
+    /* DESTINATIONS LISTING */
+    /* ---------------------- */
+    .destinations-section {
+      padding: 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .showing-destinations {
+      font-size: 1.1em;
+      color: var(--light-text);
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .destination-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 65%;
+      overflow: hidden;
+    }
+
+    .card-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-category-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: var(--card-bg);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .card-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-content h3 {
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 5px;
+      color: var(--dark-text);
+    }
+
+    .card-location {
+      font-size: 0.95em;
+      color: var(--light-text);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-location i {
+      margin-right: 8px;
+      color: var(--light-text);
+    }
+
+    .card-description {
+      font-size: 0.95em;
+      color: var(--light-text);
+      margin-bottom: 20px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      font-size: 0.9em;
+      color: var(--light-text);
+      margin-bottom: 20px;
+    }
+
+    .card-meta i {
+      margin-right: 8px;
+      color: var(--light-text);
+    }
+
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, var(--primary-blue), var(--secondary-orange));
+      color: var(--card-bg);
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .explore-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .explore-btn i {
+      margin-left: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .explore-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    /* ---------------------- */
+    /* DETAIL PAGE STYLES */
+    /* ---------------------- */
+    #details-page {
+      padding: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: none; /* Hidden by default */
+    }
+
+    #details-page h2 {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: var(--dark-text);
+      margin-top: 0;
+      border-bottom: 3px solid var(--secondary-orange);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .detail-section h3 {
+      color: var(--primary-blue);
+      font-size: 1.8em;
+      margin-top: 30px;
+      border-left: 5px solid var(--primary-blue);
+      padding-left: 15px;
+    }
+
+    .detail-section ul {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* 2 columns for smaller items */
+      gap: 20px;
+      margin-top: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .detail-section li {
+        background-color: var(--background-light);
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .detail-section li:hover {
+        transform: translateY(-3px);
+    }
+    
+    .detail-section li img {
+        width: 100%;
+        height: 100px; /* Fixed height for consistency */
+        object-fit: cover;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .detail-section p {
+        font-size: 1.1em;
+    }
+
+    .back-btn {
+        background-color: var(--light-text);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .back-btn:hover {
+        background-color: #333;
+    }
+
+    .back-btn i {
+        margin-right: 10px;
+    }
+
+
+    /* ---------------------- */
+    /* RESPONSIVE DESIGN */
+    /* ---------------------- */
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      .navbar-nav {
+        display: none;
+      }
+      .hero-section h1 {
+        font-size: 2.5em;
+      }
+      .hero-section p {
+        font-size: 1em;
+      }
+      .search-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .search-input-wrapper,
+      .filter-dropdown-wrapper {
+        width: 100%;
+      }
+      .filter-dropdown-content {
+        right: auto;
+        left: 0;
+        width: 100%;
+        max-width: unset;
+      }
+      .destinations-section {
+        padding: 20px;
+      }
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+      #details-page {
+          padding: 20px;
+      }
+      .detail-section ul {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Adjust for smaller screens */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar-brand span {
+        display: none;
+      }
+      .navbar-brand img {
+        margin-right: 0;
+      }
+      .hero-section {
+        padding: 40px 15px 30px;
+      }
+      .hero-section h1 {
+        font-size: 2em;
+      }
+      .hero-section p {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">
+      <img src="https://via.placeholder.com/40x40/60A5FA/FFFFFF?text=TN" alt="Tamil Nadu Logo">
+      Tamil Nadu <span>Travel Guide</span>
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="home.html" class="nav-link"><i class="fas fa-home"></i>Home</a></li>
+      <li class="nav-item"><a href="destination1.html" class="nav-link active destinations"><i class="fas fa-map-marker-alt"></i>Destinations</a></li>
+      <li class="nav-item"><a href="chatboat.html" class="nav-link"><i class="fas fa-robot"></i>AI Guide</a></li>
+      <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-concierge-bell"></i>Services</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i>Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero-section" id="main-hero">
+    <h1>Discover Tamil Nadu</h1>
+    <p>From ancient temples to pristine beaches, explore the diverse beauty of Tamil Nadu</p>
+  </section>
+
+  <section class="search-filter-bar" id="main-search-filter">
+    <div class="search-input-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-input" placeholder="Search destinations...">
+    </div>
+    <div class="filter-dropdown-wrapper">
+      <button class="filter-dropdown-btn" id="category-filter-btn">
+        <i class="fas fa-filter"></i> <span id="selected-category-text">All Categories</span> <i class="fas fa-chevron-down"></i>
+      </button>
+      <ul class="filter-dropdown-content" id="category-filter-dropdown">
+        <li data-category="All" class="selected">All Categories</li>
+      </ul>
+    </div>
+  </section>
+  
+  <main id="main-content-grid">
+    <section class="destinations-section">
+      <p class="showing-destinations" id="num-destinations-shown">Showing 0 destinations</p>
+      <div class="destination-grid" id="destinations-grid">
+        </div>
+    </section>
+  </main>
+
+  <section id="details-page">
+      </section>
+
+  <script>
+    // Helper function to generate a consistent placeholder image URL
+    const getPlaceholderImage = (text, size = "100x70", color = "D3D3D3", textColor = "000000") => 
+      `https://via.placeholder.com/${size}/${color}/${textColor}?text=${encodeURIComponent(text.replace(/[^a-zA-Z0-9 ]/g, '').split(' ').slice(0, 2).join('+'))}`;
+
+
+    const generateSmartDetails = (name, category, location) => {
+        const foodPrefixes = {
+            "CITY": ["Local Tiffin", "Biriyani (Local Style)", "Filter Coffee", "Traditional Sweets", "Spicy Street Food", "Fresh Juice"],
+            "HILL STATIONS": ["Homemade Chocolates", "Tea/Coffee", "Varkey (Local Biscuits)", "Fresh Fruits", "Soups", "Maggi"],
+            "BEACH": ["Fresh Seafood Curries", "Fish Fry", "Coconut Water", "Grilled Prawns", "Corn on Cob", "Ice Cream"],
+            "COSTAL": ["Prawns/Fish Fry", "Rice and Curry", "Crab Masala", "Seafood Thali", "Kari Dosa", "Local snacks"],
+            "ECO-TOURISM SPOTS": ["Forest honey", "Simple Local Meals", "Herbal Tea", "Fresh Vegetable Stew", "Millet Bread", "Bamboo Shoot Curry"],
+            "HERTIAGE SITES": ["Temple Prasadam", "Traditional Sweets", "Vada Curry", "Pongal", "Payasam", "Dosai"],
+        };
+
+        const attractionPrefixes = {
+            "CITY": ["Main Temple/Landmark", "Museum", "Local Market", "Art Gallery", "Shopping Street", "Historical Park"],
+            "HILL STATIONS": ["Lake/Viewpoint", "Botanical Garden", "Trekking Trails", "Waterfalls", "Tea Estates", "Pine Forests"],
+            "BEACH": ["Sunrise/Sunset Point", "Water Sports Center", "Lighthouse", "Coastal Temple", "Fishing Village", "Promenade"],
+            "COSTAL": ["Port/Harbour", "Mangrove Forest", "Coastal Temple", "Historic Fort", "Estuary Viewpoint", "Bird Sanctuary"],
+            "ECO-TOURISM SPOTS": ["Safari Zones", "Waterfalls", "Trekking Routes", "Nature Trails", "Riverside View", "Wildlife Spotting"],
+            "HERTIAGE SITES": ["Ancient Temple Complex", "Fort/Palace Remains", "Archaeological Sites", "Sculpture Parks", "Cave Temples", "Royal Mausoleum"],
+        };
+
+        const history = {
+            "CITY": `The city of ${name} has long been a commercial and cultural center, thriving near the ${location}. Its development has been shaped by various regional kingdoms.`,
+            "HILL STATIONS": `${name} was primarily developed during the British Colonial era as a summer retreat. Its history is tied to tea and coffee cultivation.`,
+            "BEACH": `The ${name} has served as a vital point for trade and fishing for centuries. It's a key feature in the region's ancient coastal history.`,
+            "COSTAL": `As a major coastal region, ${name} played a significant role in maritime trade and was often contested by colonial powers.`,
+            "ECO-TOURISM SPOTS": `${name} is a protected reserve established to conserve its unique biodiversity. Its history focuses on conservation efforts and local tribal traditions.`,
+            "HERTIAGE SITES": `This site represents significant historical and cultural value, linked deeply to the traditions and dynasties of the region (e.g., Chola, Pandya, Pallava).`,
+        };
+
+        const foods = (foodPrefixes[category] || ["Local Food"]).slice(0, 6).map(food => ({
+            name: food,
+            image: getPlaceholderImage(food, "100x70", "FFC0CB", "000000") // Pinkish background for food
+        }));
+
+        const attractions = (attractionPrefixes[category] || ["Local Attractions"]).slice(0, 4).map(att => ({
+            name: att,
+            image: getPlaceholderImage(att, "100x70", "B0E0E6", "000000") // Bluish background for attractions
+        }));
+
+
+        return {
+            fullDescription: `Explore the vibrant environment of ${name}, a renowned ${category} destination. ${location} provides a unique backdrop for its historical and modern attractions.`,
+            historicalSignificance: history[category] || "Detailed historical significance is a work in progress for this location.",
+            famousFood: foods,
+            nearbyAttractions: attractions,
+        };
+    };
+
+    const destinationsData = [
+        // 6. CITY SECTION (Expanded with Full Details)
+      {
+        name: "Chennai",
+        category: "CITY",
+        location: "Capital City",
+        img: "https://media.istockphoto.com/id/1226340114/photo/puratchi-thalaivar-dr-mgr-central-railway-station-chennai-central-railway-station-india.jpg?s=612x612&w=0&k=20&c=lZjBnWBBoLiApWZUUWP1Vl3XAVdKjYMcgGpItXv_L14=",
+        description: "The vibrant capital and cultural hub of Tamil Nadu, known for its rapid development, music, and arts.",
+        bestTime: "November to February",
+        details: {
+            fullDescription: "Chennai, formerly Madras, is the gateway to South India. It is a bustling metropolitan city with a rich history dating back to the British East India Company. It is famous for its vibrant cultural scene, including classical music and dance, and its long sandy beaches.",
+            historicalSignificance: "Home to Fort St. George, the first English fortress in India, built in 1644. It was a major battleground during the Carnatic Wars and served as the administrative capital for the Madras Presidency.",
+            famousFood: [
+                { name: "Idli/Sambar/Vada", image:"https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2024/10/7/e9074171-18f5-413e-b615-3ee192f3f7fc_737627.jpg" },
+                { name: "Mylapore degree coffee", image:"https://mylaporekitchens.in/cdn/shop/files/6409F7AD-ACAC-4DD3-8A31-0DB722FD8657.jpg?v=1716899498&width=533"},
+                { name: "Chettinad Chicken/Veg Curries", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyYUCDYTwGjtjxHb5bt56vwNv_LqWREgZbVw&s" },
+                { name: "Jigarthanda (dessert)", image: "https://www.recipesaresimple.com/wp-content/uploads/2019/03/jigarthanda-madurai-special.jpg" },
+                { name: "Kothu Parotta", image: "https://www.licious.in/blog/wp-content/uploads/2020/06/KUTTU-PORATTA-750x750.jpg" },
+                { name: "Filter Kaapi", image: "https://www.thecaffeinebaar.com/cdn/shop/articles/Filter_1500x.jpg?v=1636717220" }
+            ],
+            nearbyAttractions: [
+                { name: "Marina Beach", image: "https://i.pinimg.com/736x/f5/53/7a/f5537aa93dced1caa9ff7a7befa66d36.jpg" },
+                { name: "Kapaleeshwarar Temple", image: "https://i.pinimg.com/1200x/e1/e2/a1/e1e2a1ec90ee5a8743a1eda3b5cb7b92.jpg" },
+                { name: "Fort St. George Museum", image: "https://i.pinimg.com/1200x/30/fe/df/30fedf66a3869dbc404ac5ab860e19a1.jpg" },
+                { name: "Guindy National Park", image: "https://i.pinimg.com/1200x/cb/22/a2/cb22a291d11d2f257e76a751924d599d.jpg" }
+            ]
+        },
+        keywords: ["Chennai", "capital", "urban", "culture", "music", "metro"]
+      },
+      {
+        name: "Madurai",
+        category: "CITY",
+        location: "Vaikai River",
+        img: "https://i.pinimg.com/736x/fb/76/d3/fb76d3ece5b52c30e81728de0d810b9a.jpg",
+        description: "The 'Athens of the East', famous for the Meenakshi Amman Temple and its historical significance as a major Pandya capital.",
+        bestTime: "October to March",
+         details: {
+            fullDescription: "Madurai is one of the oldest inhabited cities in the world and has been a major center for worship, trade, and learning for over two millennia. It is the heart of Tamil culture.",
+            historicalSignificance: "The seat of the Pandya kingdom, it was the location of the third Tamil Sangam, making it crucial to the development of Tamil literature and language.",
+            famousFood: [
+                { name: "Jigarthanda", image: "https://i.pinimg.com/736x/2a/1e/50/2a1e5051e2dca1dcdf73d9f4c32cd38a.jpg" },
+                { name: "Paruthi paal", image: "https://i.pinimg.com/1200x/2e/85/8e/2e858ead2bf33d3d139f037dc912e857.jpg" },
+                { name: "Madurai Idly (Mini Tiffin)", image: "https://i.pinimg.com/736x/40/d0/34/40d0340566530aefa842d92ed9f1f5ef.jpg" },
+                { name: "Kothu Parotta", image: "https://i.pinimg.com/1200x/5a/be/69/5abe6991322d4e289adffd5f6bd15f41.jpg" },
+                { name: "Mutta Dosai", image: "https://i.pinimg.com/736x/6e/bd/11/6ebd1142cf67c0fb37b1721975779488.jpg" },
+                { name: "Karidosai", image: "https://i.pinimg.com/736x/b4/0f/d8/b40fd88f91bc08225d4fed5ad9dcd8d2.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Meenakshi Amman Temple", image: "https://i.pinimg.com/736x/ae/00/7e/ae007e95f733cb3533556570fe404b66.jpg" },
+                { name: "Thirumalai Nayakkar Palace", image: "https://i.pinimg.com/1200x/a4/98/86/a49886395950bfb89e8914659c48be4b.jpg" },
+                { name: "Gandhi Memorial Museum", image: "https://i.pinimg.com/1200x/38/66/14/386614583add13f73820b679132ab3d5.jpg" },
+                { name: "Azhagar Kovil", image: "https://i.pinimg.com/736x/7a/15/45/7a1545a503421b40c62116145b86a828.jpg" }
+            ]
+        },
+        keywords: ["Madurai", "temple", "historical", "pandya", "ancient"]
+      },
+      {
+        name: "Coimbatore",
+        category: "CITY",
+        location: "Noyyal River",
+        img: "https://i.pinimg.com/1200x/be/66/ab/be66abec0cea1f07b5cb28ff1ccba2b8.jpg",
+        description: "Known as the 'Manchester of South India' due to its flourishing textile industry and proximity to the Western Ghats.",
+        bestTime: "September to March",
+        details: {
+            fullDescription: "Coimbatore is a major industrial and education hub. Surrounded by the Western Ghats, it offers a pleasant climate and is a gateway to several popular hill stations like Ooty and Valparai.",
+            historicalSignificance: "Ruled by the Cheras, Cholas, and Vijayanagara Empire, it gained prominence under the Kongu Nadu rulers. Its modern history is dominated by its textile mills and industrial growth.",
+            famousFood: [
+                { name: "Kovai Arisi Paruppu Sadam", image: "https://i.pinimg.com/736x/22/0c/0c/220c0cc3647668aa858f898e97e5ff9d.jpg" },
+                { name: "Achees Ice Cream", image: "https://i.pinimg.com/736x/bf/7d/ca/bf7dca3ad4546e1d6fd6ae422d2a9500.jpg" },
+                { name: "Kongu Style Biriyani", image: "https://i.pinimg.com/736x/02/26/6d/02266d49ae2906271557e9ffcc1d3dff.jpg" },
+                { name: "Thattai Vada", image:  "https://i.pinimg.com/1200x/4d/ad/d2/4dadd2fe796e264c4b1aa2eea526d4a2.jpg"},
+                { name: "Ellu Urundai", image: "https://i.pinimg.com/736x/34/29/a1/3429a12f23dea6c7478e5e59932f3eef.jpg" },
+                { name: "Murukku", image: "https://i.pinimg.com/736x/86/30/07/863007f8cb4aa180ab4e1c6f026ab0b1.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Adiyogi Shiva Statue", image: "https://i.pinimg.com/736x/ca/0a/30/ca0a30fa94ac3b483f14bd7ecc193761.jpg" },
+                { name: "Marudamalai Murugan Temple", image: "https://i.pinimg.com/736x/a9/13/5a/a9135a7764c7516dfc75889c284b6d13.jpg" },
+                { name: "Gedee Car Museum", image: "https://i.pinimg.com/1200x/74/a6/ad/74a6ad633630f93d414ea0260a2ee616.jpg" },
+                { name: "V O C Park", image: "https://i.pinimg.com/736x/8f/ff/d8/8fffd8c6c9283bab12330aa473f87b3e.jpg" }
+            ]
+        },
+        keywords: ["Coimbatore", "manchester", "textile", "industrial"]
+      },
+      {
+        name: "Tiruchirappalli (Trichy)",
+        category: "CITY",
+        location: "Kaveri River",
+        img: "https://i.pinimg.com/736x/95/7e/ba/957ebaf67edcebac99d3890380e28aa4.jpg",
+        description: "Home to the iconic Rockfort Temple and Srirangam, a city with rich cultural and architectural heritage.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Trichy is famous for its commanding Rockfort and the massive Sri Ranganathaswamy Temple, making it a critical city in South Indian history and religion.",
+            historicalSignificance: "The city was central to the Carnatic Wars between the British and French, with the Rockfort being a key strategic stronghold.",
+            famousFood: [
+                { name: "Trichy Murukku", image: "https://i.pinimg.com/1200x/4f/42/1d/4f421d3a42b1399faaaee30db06914b4.jpg" },
+                { name: "Millet-based snacks", image: "https://i.pinimg.com/1200x/c9/51/af/c951af8b22a9b979affaafc2a8125a72.jpg" },
+                { name: "Sweet Paniyaram", image: "https://i.pinimg.com/736x/45/eb/e0/45ebe0b83ab8a77739e2193981996019.jpg" },
+                { name: "Manapparai Murukku", image: "https://i.pinimg.com/736x/4d/6f/01/4d6f01b25e5467f82eae2762fd42acf0.jpg" },
+                { name: "Palkova", image: "https://i.pinimg.com/1200x/e5/d8/6d/e5d86deaabc8d3395461cf789974a568.jpg" },
+                { name: "Masala Dosa", image: "https://i.pinimg.com/1200x/d4/d0/55/d4d05510d95f793fd27855bbe5851f20.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Rockfort Temple", image: "https://i.pinimg.com/1200x/0f/79/90/0f7990001622acdc827f996e87aa58cd.jpg" },
+                { name: "Sri Ranganathaswamy Temple (Srirangam)", image: "https://i.pinimg.com/1200x/d9/6f/11/d96f11f60edd7efbc2117d3fbde41512.jpg" },
+                { name: "Kallanai Dam (Grand Anicut)", image: "https://i.pinimg.com/1200x/35/df/89/35df89de28568185c930f9e36a0ce311.jpg" },
+                { name: "St. Lourdes Church", image: "https://i.pinimg.com/736x/1b/6a/cb/1b6acb897a3a8003090d273b7908ffbf.jpg" }
+            ]
+        },
+        keywords: ["Trichy", "rockfort", "srirangam", "kaveri"]
+      },
+      {
+        name: "Salem",
+        category: "CITY",
+        location: "Thirumanimutharu River",
+        img: "https://i.pinimg.com/1200x/91/ed/94/91ed94fdbbd46fc44c8da7bd3195c8bd.jpg",
+        description: "A major industrial city, known for its steel plant and mango cultivation, and gateway to Yercaud.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Salem is known for its textile manufacturing, mango production, and mineral resources, including the massive Salem Steel Plant. It sits at the base of the Shevaroy Hills.",
+            historicalSignificance: "The city was part of the Kongu Nadu region and has deep agricultural history, later becoming a key hub for the British administration in the region.",
+            famousFood: [
+                { name: "Salem Thattu Vada Set", image: "https://i.pinimg.com/736x/86/e4/f8/86e4f8b57191e15b6dd2fdfa9aa30b8c.jpg" },
+                { name: "Muttichal (sweet)", image: "https://i.pinimg.com/1200x/b3/26/0e/b3260ed2397348f3763e59423ae74d9a.jpg"},
+                { name: "Mutton/Chicken Dosa", image: "https://i.pinimg.com/736x/2c/6a/98/2c6a980decfcdaf18fa989f771a27ded.jpg"},
+                { name: "Salem Mangoes", image: "https://i.pinimg.com/736x/95/ac/19/95ac19a2c6b829459e34f343aab34a6d.jpg" },
+                { name: "Attukkal Paya", image: "https://i.pinimg.com/1200x/d4/02/5f/d4025f9dfcde741dfa8b420c4ca0e92a.jpg" },
+                { name: "Thengai Bun", image: "https://i.pinimg.com/736x/08/e0/19/08e019416b888c44f709cea3012b2a53.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Kurumbapatti Zoological Park", image: "https://i.pinimg.com/736x/bf/1b/06/bf1b062383ab6c535b71fae25c1fdcac.jpg" },
+                { name: "Kottai Mariamman Temple", image: "https://i.pinimg.com/736x/24/67/37/24673739d470cb56636302b7dc532d15.jpg" },
+                { name: "Mettur Dam", image: "https://i.pinimg.com/1200x/55/bd/c9/55bdc961414aa295f15cb0f99741b149.jpg" },
+                { name: "Yercaud (Hill Station)", image: "https://i.pinimg.com/736x/a2/c3/71/a2c3711fce1a63ff4490739c1c3ed67e.jpg" }
+            ]
+        },
+        keywords: ["Salem", "steel", "mango", "industrial"]
+      },
+      {
+        name: "Tirunelveli",
+        category: "CITY",
+        location: "Tamirabarani River",
+        img: "https://i.pinimg.com/736x/c9/6c/6c/c96c6cd67a439bb15d73b08f5dff5f88.jpg",
+        description: "Famous for the Nellaiappar Temple and its unique local sweet, the Iruttu Kadai Halwa.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Tirunelveli is characterized by the perennial Tamirabarani River, which divides the city. It is a major educational and commercial center in South Tamil Nadu.",
+            historicalSignificance: "Historically, it was a significant Pandya city and later an important hub under the Madurai Nayaks, known for its traditional education and pearl trade.",
+            famousFood: [
+                { name: "Iruttu Kadai Halwa", image: "https://i.pinimg.com/1200x/95/45/8b/95458b3d4ea75598defed057008fb4dc.jpg" },
+                { name: "Sodhi (coconut milk stew)", image: "https://i.pinimg.com/1200x/e6/8e/0c/e68e0c7b34327c8061160f3c307df796.jpg" },
+                { name: "Kuzhipaniyaram", image: "https://i.pinimg.com/736x/87/78/e6/8778e6d79b35dc72f65a04f8c10dabfb.jpg" },
+                { name: "Karuveppilai Kuzhambu", image: "https://i.pinimg.com/1200x/4f/7e/4e/4f7e4efe10fc28abc8d904824382ec32.jpg" },
+                { name: "Ulunthangali", image: "https://i.pinimg.com/1200x/5f/a6/58/5fa6586d5a4d28389187cafc57e054e4.jpg" },
+                { name: "Borugulu", image: "https://i.pinimg.com/736x/89/6b/82/896b82dedd15330d8eae4558b8f746eb.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Nellaiappar Temple", image: "https://i.pinimg.com/1200x/b9/b1/8f/b9b18fc4b1ee27de4bd91ee321660f7c.jpg" },
+                { name: "Siva Moolai Kutralam Falls", image: "https://i.pinimg.com/736x/4f/72/a1/4f72a18f1d8429100c784f4300fe1ed2.jpg" },
+                { name: "Krishnapuram Temple", image: "https://i.pinimg.com/1200x/3c/c1/07/3cc107fcd9308e60cd07050e09ad59ee.jpg" },
+                { name: "Kalakkad Mundanthurai Tiger Reserve", image: "kalakkadu mundanthurai tiger.jpg" }
+            ]
+        },
+        keywords: ["Tirunelveli", "halwa", "temple", "tamirabarani"]
+      },
+      {
+        name: "Erode",
+        category: "CITY",
+        location: "Kaveri River",
+        img: "https://i.pinimg.com/1200x/eb/ae/1d/ebae1d33d8fba9bf8990f5c071f25ee5.jpg",
+        description: "Known as 'Textile City' and 'Turmeric City', Erode is a major commercial hub for trade.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "A major agricultural and industrial hub, Erode is the world's largest supplier of turmeric, hence its nickname. It sits strategically on the banks of the Kaveri.",
+            historicalSignificance: "Part of the ancient Kongu Nadu region, it has always been important for river trade. It was a key region during the Mysore wars.",
+            famousFood: [
+                { name: "Erode Kara Sev", image: "https://5.imimg.com/data5/SELLER/Default/2022/8/LJ/HX/QR/4866460/chilli-kara-sev-1-500x500.jpg" },
+                { name: "Kongu style food", image: "https://images.indianexpress.com/2016/05/thali-spread_480.jpg" },
+                { name: "Turmeric-based sweets", image: "https://i.pinimg.com/1200x/3b/ed/2d/3bed2d86e87c3e913b2bd906e701d976.jpg" },
+                { name: "Thengai Bun", image: "https://i.pinimg.com/736x/08/e0/19/08e019416b888c44f709cea3012b2a53.jpg" },
+                { name: "Pani Puri", image: "https://i.pinimg.com/736x/39/25/31/39253186150ccadaad05cabfb0542de0.jpg" },
+                { name: "Elaneer Payasam", image: "https://i.pinimg.com/1200x/2b/78/7f/2b787f1216085ae6ce379789e0708112.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Bhavani Sagar", image: "https://i.pinimg.com/736x/f3/79/d7/f379d7f8b927f5da2db8e9316d1edaa7.jpg" },
+                { name: "Thindal Murugan Temple", image: "https://i.pinimg.com/736x/cc/c7/e3/ccc7e3a39a563eeaba0b2f9c2d0f554f.jpg" },
+                { name: "Vellode Bird Sanctuary", image: "https://i.pinimg.com/736x/e9/c6/6f/e9c66fa7772e1f36cf27c9caaf9a0a45.jpg" },
+                { name: "Kodiveri Dam", image: "https://i.pinimg.com/1200x/e2/96/a3/e296a3cd1c7ead9a95b1c4c12903fba3.jpg" }
+            ]
+        },
+        keywords: ["Erode", "textile", "turmeric", "trade"]
+      },
+      {
+        name: "Vellore",
+        category: "CITY",
+        location: "Palar River",
+        img: "https://i.pinimg.com/736x/3a/cf/f4/3acff4799b93d1a537ba923c068c0cef.jpg",
+        description: "Historically significant city, home to the massive 16th-century Vellore Fort and the Golden Temple.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Vellore serves as a historical and educational center, famous for the Christian Medical College (CMC) and the majestic Vellore Fort.",
+            historicalSignificance: "Site of the Vellore Mutiny in 1806, the first major revolt by Indian sepoys against the British East India Company.",
+            famousFood: [
+                { name: "Vellore Biriyani (Ambur style)", image: "https://i.pinimg.com/1200x/ea/7b/1d/ea7b1dc7b03ed736e5f7d370d92af8e4.jpg" },
+                { name: "Mandi", image: "https://i.pinimg.com/1200x/2d/0b/c1/2d0bc1c211b95c7a285af2f276a000d2.jpg" },
+                { name: "Makkan Peda", image: "https://i.pinimg.com/736x/81/73/f6/8173f6579febf3c958b5a8fbced37c00.jpg" },
+                { name: "Thooku Vada", image: "https://i.pinimg.com/1200x/fb/50/ae/fb50ae46cb777cd4543e03876bb4637d.jpg" },
+                { name: "Jalebi", image: "https://i.pinimg.com/736x/8c/b0/0f/8cb00f99b3d875ae75e07d89a7b00aaa.jpg" },
+                { name: "Pazham Pori", image: "https://i.pinimg.com/736x/95/32/4e/95324e07b00b2d977c82299d7dbb4be8.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Vellore Fort", image: "https://i.pinimg.com/1200x/c1/71/01/c17101d403d93a529f9163ea5e17e5fe.jpg" },
+                { name: "Golden Temple (Sripuram)", image: "https://i.pinimg.com/1200x/a8/30/62/a830626b7ca2284a185e25546cb38a16.jpg" },
+                { name: "Yelagiri Hills (nearby)", image: "https://i.pinimg.com/1200x/87/4b/f8/874bf85c720e78bc0eedc8865c9e003e.jpg" },
+                { name: "Science Park", image: "https://i.pinimg.com/736x/65/78/48/657848fc4cea7f0100182afb90703672.jpg" }
+            ]
+        },
+        keywords: ["Vellore", "fort", "golden+temple", "history"]
+      },
+      {
+        name: "Thanjavur",
+        category: "CITY",
+        location: "Kaveri Delta",
+        img: "https://i.pinimg.com/1200x/a4/e1/f2/a4e1f21aa0085e22b2b2f5cc50c22096.jpg",
+        description: "The 'Rice Bowl of Tamil Nadu' and former capital of the Chola Empire, famous for the UNESCO Brihadeeswarar Temple.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Thanjavur is the heartland of Tamil culture, known for its classical arts, painting style, and the vast agricultural delta of the Kaveri river.",
+            historicalSignificance: "Capital of the great Chola dynasty, who built the magnificent Brihadeeswarar Temple, a pinnacle of Dravidian architecture.",
+            famousFood: [
+                { name: "Thanjavur Thalicha Sadam", image: "https://i.pinimg.com/736x/4e/f2/07/4ef207899f056065e59525e6d9825ef8.jpg" },
+                { name: "Asoka Halwa", image: "https://i.pinimg.com/1200x/ed/ea/65/edea65d81695ea6cd50716a2c52b5e65.jpg"},
+                { name: "Seeraga Samba Biriyani", image: "https://i.pinimg.com/736x/3d/e6/1d/3de61d450f8ac41449848858c3991aca.jpg" },
+                { name: "Thavala Adai", image: "https://i.pinimg.com/1200x/0b/81/a5/0b81a54f76b10984d884ea8ea2e2b48b.jpg" },
+                { name: "Maa Vilakku", image: "https://i.pinimg.com/736x/7e/38/55/7e3855c20cd3f599ece24394e60aa4eb.jpg" },
+                { name: "Palm Jaggery Sweets", image: "https://i.pinimg.com/736x/d1/5b/6d/d15b6dcb037a4d4164a4a178f280d8bf.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Brihadeeswarar Temple", image: "https://i.pinimg.com/1200x/8d/fe/b1/8dfeb13bed1785661e5b38135c6028d8.jpg" },
+                { name: "Thanjavur Royal Palace", image: "https://i.pinimg.com/1200x/12/4f/12/124f1209899ac5e3af66d9d5c2c02bf0.jpg" },
+                { name: "Schwartz Church", image: "https://i.pinimg.com/1200x/79/70/89/797089b224d8cc1390b8d990ae1316c9.jpg" },
+                { name: "Saraswati Mahal Library", image: "https://i.pinimg.com/1200x/49/25/d2/4925d2193e7fd41f652118baf3047f6d.jpg" }
+            ]
+        },
+        keywords: ["Thanjavur", "chola", "unesco", "temple", "rice+bowl"]
+      },
+      {
+        name: "Pondicherry (Puducherry)",
+        category: "CITY",
+        location: "Bay of Bengal Coast",
+        img: "https://i.pinimg.com/736x/a1/f1/48/a1f148cc5b9fc51a44680d946ada481a.jpg",
+        description: "A Union Territory near Tamil Nadu, known for its French colonial architecture, spiritual aura, and beautiful boulevards.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "This Union Territory is famous for its unique blend of Tamil and French culture, characterized by the French Quarter and the international community of Auroville.",
+            historicalSignificance: "Remained under French rule for 300 years until 1954, leaving behind a legacy of language, architecture, and cuisine.",
+            famousFood: [
+                { name: "Crêpes and Baguettes", image: "https://i.pinimg.com/1200x/23/10/dc/2310dcb64f0aefac1244cfca9938e488.jpg" },
+                { name: "Fish Tawa Fry (Local style)", image: "https://i.pinimg.com/1200x/3b/ef/0c/3bef0c2b873d9cf6e412e182a2b04f87.jpg" },
+                { name: "Prawn Balchao", image: "https://i.pinimg.com/736x/1e/56/c5/1e56c599d41e645232d8f42016b52123.jpg" },
+                { name: "South Indian Coffee", image: "https://i.pinimg.com/736x/e5/5e/a6/e55ea65265175ab6003b3f9c825c59d1.jpg" },
+                { name: "French Croissants", image: "https://i.pinimg.com/1200x/dc/e4/49/dce4498ba031e2f7e357fcd650f3f6dc.jpg" },
+                { name: "Espresso", image: "https://i.pinimg.com/736x/07/b7/e9/07b7e99bb01cca8732387d18919b2b4e.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Promenade Beach", image: "https://i.pinimg.com/736x/7d/59/80/7d5980412e79577dde28485b5823b689.jpg"},
+                { name: "Aurobindo Ashram", image: "https://i.pinimg.com/736x/ab/7a/02/ab7a02b077931329d356ac1c90cce57f.jpg" },
+                { name: "Auroville Global Village", image: "https://i.pinimg.com/736x/eb/51/36/eb513619b4669abb32d62e24a8e38e27.jpg" },
+                { name: "Paradise Beach", image: "https://i.pinimg.com/736x/77/41/74/774174506dfd85755bf49bf433e97066.jpg" }
+            ]
+        },
+        keywords: ["Pondicherry", "french+colony", "union+territory", "auroville"]
+      },
+
+      // 1. ECO-TOURISM SPOTS (8)
+      {
+        name: "Anamalai Tiger Reserve",
+        category: "ECO-TOURISM SPOTS",
+        location: "Pollachi, Coimbatore",
+        img: "https://i.pinimg.com/1200x/39/cf/f6/39cff6fd49c2cb8cdc043738f3f666bd.jpg",
+        description: "A biodiverse haven for wildlife, featuring various species of flora and fauna, perfect for safaris and trekking.",
+        bestTime: "October to May",
+        details: {
+            fullDescription: "The reserve is part of the Western Ghats, a UNESCO World Heritage site, and is vital for tiger conservation. It features deciduous forests and montane grasslands.",
+            historicalSignificance: "Known for the presence of the Kadar and Malasar tribes, whose traditional knowledge is key to the forest's preservation.",
+            famousFood: [
+                { name: "Simple Local Meals", image: "https://i.pinimg.com/736x/13/86/9a/13869ae64d0bfd7af8c0d3761b92dcec.jpg" },
+                { name: "Forest honey", image: "https://i.pinimg.com/1200x/98/7a/0d/987a0d5ab488308ff626451ce34ca315.jpg" },
+                { name: "Tea/Coffee from nearby estates", image: "https://i.pinimg.com/1200x/f1/dc/18/f1dc187f88d557d0fa73d2f0d585a2d0.jpg" },
+                { name: "Herbal Soups", image: "https://i.pinimg.com/1200x/ef/0d/b4/ef0db40de6d29dce75fbeb79f7802504.jpg" },
+                { name: "Bamboo Biryani", image: "https://i.pinimg.com/736x/74/0c/07/740c071aa274943e2bb24762188d01b7.jpg" },
+                { name: "Ragi Dosa", image: "https://i.pinimg.com/736x/6a/2d/d2/6a2dd2d4278be3232887be53aeed7e55.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Top Slip", image: "https://i.pinimg.com/1200x/e3/b2/83/e3b2835a8f46419388844a9ca4fd0d55.jpg" },
+                { name: "Aliyar Dam", image: "https://i.pinimg.com/736x/c6/43/3a/c6433a2d3dfd3ab6f0c3b38c85805e54.jpg" },
+                { name: "Monkey Falls", image: "https://i.pinimg.com/1200x/07/80/c7/0780c7c151a0cd8554e270915fbb589c.jpg" },
+                { name: "Karian Shola National Park", image: "https://i.pinimg.com/736x/73/c9/e3/73c9e3be6b901320213dccfba7955faf.jpg" }
+            ]
+        },
+        keywords: ["tiger", "wildlife", "safari", "forest", "nature"]
+      },
+      {
+        name: "Vedanthangal Bird Sanctuary",
+        category: "ECO-TOURISM SPOTS",
+        location: "Chengalpattu District",
+        img: "https://i.pinimg.com/736x/c5/34/fa/c534fa271521dbe09310f91e425280b0.jpg",
+        description: "One of the oldest water bird sanctuaries, attracting migratory birds from around the world.",
+        bestTime: "November to March",
+        details: {
+            fullDescription: "This tiny sanctuary becomes a vibrant breeding ground for thousands of migratory birds, including storks, pelicans, and herons.",
+            historicalSignificance: "Local villagers successfully petitioned the Nawab of Carnatic centuries ago to protect the water bodies for the birds, making it a centuries-old community conservation effort.",
+            famousFood: [
+                { name: "Simple Local Meals", image: "https://i.pinimg.com/736x/27/0e/30/270e30c6d4710f5bbd9e0dde2e197b22.jpg" },
+                { name: "Filter Coffee", image: "https://i.pinimg.com/1200x/ec/64/b6/ec64b6587362d9f4240129699e0f90ca.jpg" },
+                { name: "Traditional Village Food", image: "https://i.pinimg.com/736x/b9/04/f9/b904f9619fac9c4dc5614758600b510f.jpg" },
+                { name: "Fresh Juice", image: "https://i.pinimg.com/736x/ea/f4/73/eaf4730bb8f0e18581728378543c6894.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Madurantakam Lake", image: "https://i.pinimg.com/736x/30/00/f6/3000f64bb5bcd7beb8ba0bfe6ab77f6f.jpg" },
+                { name: "Kancheepuram Temples (nearby)", image: "https://i.pinimg.com/736x/7e/d9/0f/7ed90fffee3b1cfc0c651f1a3eb130cb.jpg" },
+                { name: "Uthiramerur", image: "https://i.pinimg.com/1200x/0c/b6/74/0cb674a3721c1b5b67896c1a1968527b.jpg"  },
+                { name: "Palavakkam Beach", image: "https://i.pinimg.com/1200x/0e/c9/0a/0ec90a5418c90a0b18c3526110aa9c79.jpg" }
+            ]
+        },
+        keywords: ["birds", "sanctuary", "migratory", "lake"]
+      },
+      {
+        name: "Kalakkad Mundanthurai Tiger Reserve",
+        category: "ECO-TOURISM SPOTS",
+        location: "Tirunelveli/Kanyakumari",
+        img: "https://i.pinimg.com/1200x/80/c5/e4/80c5e49d3be054561f3e8751c52bd0eb.jpg",
+        description: "Known as the River Sanctuary, it's one of the best protected areas for the Malabar and Malayan species.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Kalakkad Mundanthurai Tiger Reserve", "ECO-TOURISM SPOTS", "Tirunelveli/Kanyakumari"),
+        keywords: ["tiger", "wildlife", "river", "reserve"]
+      },
+      {
+        name: "Meghamalai Wildlife Sanctuary",
+        category: "ECO-TOURISM SPOTS",
+        location: "Theni District",
+        img: "https://i.pinimg.com/1200x/13/42/bd/1342bd9a66b860591a861a7902424629.jpg",
+        description: "The High Wavy Mountains, offering scenic views, pristine forests, and rich elephant and big cat populations.",
+        bestTime: "October to May",
+        details: generateSmartDetails("Meghamalai Wildlife Sanctuary", "ECO-TOURISM SPOTS", "Theni District"),
+        keywords: ["mountains", "wildlife", "forest", "elephant"]
+      },
+      {
+        name: "Mukurthi National Park",
+        category: "ECO-TOURISM SPOTS",
+        location: "Nilgiris District",
+        img: "https://i.pinimg.com/1200x/1d/35/bf/1d35bfa6697df15336d9dbf051902ed3.jpg",
+        description: "Established to protect the Nilgiri Tahr, offering rolling grasslands and shola forests in a high-altitude ecosystem.",
+        bestTime: "February to May, September to November",
+        details: generateSmartDetails("Mukurthi National Park", "ECO-TOURISM SPOTS", "Nilgiris District"),
+        keywords: ["Nilgiri+Tahr", "national+park", "grasslands", "shola"]
+      },
+      {
+        name: "Hogenakkal Falls",
+        category: "ECO-TOURISM SPOTS",
+        location: "Dharmapuri",
+        img: "https://i.pinimg.com/1200x/a1/4d/87/a14d87a1364542844a2fe966953807fb.jpg",
+        description: "Known as the 'Niagara of India', famous for its medicinal baths and thrilling coracle rides.",
+        bestTime: "August to March",
+        details: generateSmartDetails("Hogenakkal Falls", "ECO-TOURISM SPOTS", "Dharmapuri"),
+        keywords: ["waterfall", "coracle", "nature", "medicinal"]
+      },
+      {
+        name: "Kolli Hills",
+        category: "ECO-TOURISM SPOTS",
+        location: "Namakkal District",
+        img: "https://i.pinimg.com/1200x/15/8c/39/158c393b13068a0b0f6ec1938d05f1aa.jpg",
+        description: "An unspoiled mountain range famous for its 70 continuous hairpin bends and natural beauty.",
+        bestTime: "March to June, August to December",
+        details: {
+            fullDescription: "The Kolli Hills ('Mountains of Death') is a small mountain range known for its pristine air, Arapaleeswarar Temple, and the challenging drive through 70 continuous hairpin bends.",
+            historicalSignificance: "Mentioned in classical Tamil literature, it is associated with mythical sage Agasthyar and a center of traditional Siddhar medicine.",
+            famousFood: [
+                { name: "Local Millets (Ragi, Samai)", image: "https://i.pinimg.com/736x/ff/a3/6b/ffa36b5f9bc02e942d7db91c4a03d635.jpg" },
+                { name: "Jungle Honey", image: "https://i.pinimg.com/1200x/3c/56/c5/3c56c543d4ea9d685a7532b3a65f5c26.jpg"},
+                { name: "Hill Fruits", image: "https://i.pinimg.com/736x/c7/17/8b/c7178bdd5e5710cc9168db6ccff29313.jpg" },
+                { name: "Herbal Porridge", image: "https://i.pinimg.com/736x/72/3b/35/723b35b3c4f070a2c94b9df89ebef8c4.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Arapaleeswarar Temple", image: "https://i.pinimg.com/736x/e4/36/6a/e4366aa51abce9bc080241543e7848fb.jpg" },
+                { name: "Agaya Gangai Waterfalls", image: "https://i.pinimg.com/1200x/54/8b/9d/548b9dafc1047077a230dc581a373a0d.jpg" },
+                { name: "Siddhar Caves", image: "https://i.pinimg.com/736x/58/2c/55/582c550e2190ada347fee383ab70604a.jpg" },
+                { name: "Seekuparai Viewpoint", image: "https://i.pinimg.com/1200x/0c/f8/dd/0cf8dd1a261bb8e638179df736640123.jpg" }
+            ]
+        },
+        keywords: ["hills", "hairpin", "unspoiled", "trekking"]
+      },
+      {
+        name: "MGM (Meghamalai)",
+        category: "ECO-TOURISM SPOTS",
+        location: "Theni District",
+        img: "https://i.pinimg.com/736x/38/9f/2a/389f2a91b312b7705e94d6bb5a70c9ee.jpg",
+        description: "A serene, lesser-known region of the High Wavy Mountains, excellent for quiet nature retreats.",
+        bestTime: "October to May",
+        details: generateSmartDetails("MGM (Meghamalai)", "ECO-TOURISM SPOTS", "Theni District"),
+        keywords: ["hills", "retreat", "nature", "scenic"]
+      },
+
+      // 2. HERTIAGE SITES (8) - Generated Details
+      {
+        name: "Anamalai Tiger Reserve (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Pollachi, Coimbatore",
+        img: "https://i.pinimg.com/736x/80/18/c9/8018c9b7675b9a6cc414780a6f010aa9.jpg",
+        description: "A region rich in tribal history and ancient forest management practices.",
+        bestTime: "October to May",
+        details: generateSmartDetails("Anamalai Tiger Reserve", "HERTIAGE SITES", "Pollachi, Coimbatore"),
+        keywords: ["tiger", "tribal", "forest", "history"]
+      },
+      {
+        name: "Vedanthangal Bird Sanctuary (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Chengalpattu District",
+        img: "https://i.pinimg.com/736x/c5/34/fa/c534fa271521dbe09310f91e425280b0.jpg",
+        description: "Historically protected sanctuary, showcasing traditional conservation efforts over centuries.",
+        bestTime: "November to March",
+        details: generateSmartDetails("Vedanthangal Bird Sanctuary", "HERTIAGE SITES", "Chengalpattu District"),
+        keywords: ["birds", "conservation", "history", "sanctuary"]
+      },
+      {
+        name: "Kalakkad Mundanthurai Tiger Reserve (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Tirunelveli/Kanyakumari",
+        img: "https://i.pinimg.com/1200x/4b/91/d7/4b91d78b711482b01b291a9978db4fe5.jpg",
+        description: "Part of the Agasthyamalai Biosphere, an area with deep mythological and traditional significance.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Kalakkad Mundanthurai Tiger Reserve", "HERTIAGE SITES", "Tirunelveli/Kanyakumari"),
+        keywords: ["tiger", "mythology", "tradition", "biosphere"]
+      },
+      {
+        name: "Meghamalai (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Theni District",
+        img: "https://i.pinimg.com/736x/01/de/59/01de59bf3335fc312cdd74375b75c9a3.jpg",
+        description: "Home to historical tea and coffee estates and colonial-era bungalows.",
+        bestTime: "October to May",
+        details: generateSmartDetails("Meghamalai", "HERTIAGE SITES", "Theni District"),
+        keywords: ["tea+estate", "colonial", "bungalows", "hills"]
+      },
+      {
+        name: "Mukurthi National Park (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Nilgiris District",
+        img: "https://i.pinimg.com/736x/bc/44/dc/bc44dc46cc2b9dd3ef44b79b32cda591.jpg",
+        description: "The high peaks are considered sacred by the local Toda tribal community.",
+        bestTime: "February to May, September to November",
+        details: generateSmartDetails("Mukurthi National Park", "HERTIAGE SITES", "Nilgiris District"),
+        keywords: ["Nilgiris", "Toda", "sacred", "tribal"]
+      },
+      {
+        name: "Hogenakkal Falls (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Dharmapuri",
+        img: "https://i.pinimg.com/736x/4e/43/ec/4e43ec57081a3e29a22624bdfb0ec619.jpg",
+        description: "Historically significant as a boundary and trade route on the River Kaveri.",
+        bestTime: "August to March",
+        details: generateSmartDetails("Hogenakkal Falls", "HERTIAGE SITES", "Dharmapuri"),
+        keywords: ["waterfall", "kaveri", "river", "trade+route"]
+      },
+      {
+        name: "Kolli Hills (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Namakkal District",
+        img: "https://i.pinimg.com/736x/02/dc/8e/02dc8e7209457bf4d91d91763fd0c07a.jpg",
+        description: "Mentioned in classical Tamil literature, known for its temples and spiritual history.",
+        bestTime: "March to June, August to December",
+        details: generateSmartDetails("Kolli Hills", "HERTIAGE SITES", "Namakkal District"),
+        keywords: ["hills", "literature", "temples", "spiritual"]
+      },
+      {
+        name: "MGM (Meghamalai) (Heritage)",
+        category: "HERTIAGE SITES",
+        location: "Theni District",
+        img: "https://i.pinimg.com/736x/c9/54/ba/c954ba5d514160048eca3e5726d2f251.jpg",
+        description: "A tranquil area associated with ancient local legends and folk tales.",
+        bestTime: "October to May",
+        details: generateSmartDetails("MGM (Meghamalai)", "HERTIAGE SITES", "Theni District"),
+        keywords: ["hills", "legends", "folk+tales", "ancient"]
+      },
+      
+      // 3. HILL STATIONS (8)
+      {
+        name: "Ooty (Udhagamandalam)",
+        category: "HILL STATIONS",
+        location: "Nilgiris District",
+        img: "https://i.pinimg.com/736x/bc/90/a7/bc90a74919804c97aa653aa7951a912e.jpg",
+        description: "The 'Queen of Hill Stations', famous for its botanical gardens, charming lakes, and Nilgiri Mountain Railway.",
+        bestTime: "April to June, September to November",
+        details: {
+            fullDescription: "A popular colonial-era summer retreat, Ooty is famous for its serene lake, beautiful gardens, and the narrow-gauge Nilgiri Mountain Railway, a UNESCO World Heritage Site.",
+            historicalSignificance: "Discovered by the British in the 19th century, it served as the summer capital of the Madras Presidency, leading to the development of its unique European architecture and infrastructure.",
+            famousFood: [
+                { name: "Homemade Chocolates", image: "https://i.pinimg.com/736x/4e/40/a4/4e40a42cff36e3da2e10a29ecee4a0cf.jpg" },
+                { name: "Varkey", image: "https://i.pinimg.com/736x/57/d1/b8/57d1b8d2a8aa6c7bc0f49c317d5a9372.jpg" },
+                { name: "Ooty Tea", image: "https://i.pinimg.com/736x/98/b7/1e/98b71e1ff0f06205a5b1ac53ed9a1cfc.jpg" },
+                { name: "Honey", image: "https://i.pinimg.com/736x/58/c4/63/58c463ccf9e48163525a14e75d5fe10c.jpg" },
+                { name: "Carrot Cake", image: "https://i.pinimg.com/1200x/3c/71/f1/3c71f1e694eefefe49d6385e3708cfb1.jpg" },
+                { name: "Doughnuts", image: "https://i.pinimg.com/1200x/c9/c2/7a/c9c27a60fb9600d0a45cb892f5dbbdf4.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Ooty Lake", image: "https://i.pinimg.com/1200x/cc/5e/ec/cc5eeca44bc2083f92f199364ffde665.jpg" },
+                { name: "Botanical Gardens", image: "https://i.pinimg.com/736x/15/01/f2/1501f260635f45de75f951ee84b206d9.jpg" },
+                { name: "Doddabetta Peak", image: "https://i.pinimg.com/736x/ef/90/15/ef901545374e2333c48d03d1f8f2b2ac.jpg" },
+                { name: "Nilgiri Mountain Railway", image: "https://i.pinimg.com/1200x/51/2a/a2/512aa2378d0edfefaf5efb3ab256b667.jpg" }
+            ]
+        },
+        keywords: ["Ooty", "queen+of+hills", "gardens", "lake", "railway"]
+      },
+      {
+        name: "Kodaikanal",
+        category: "HILL STATIONS",
+        location: "Dindigul District",
+        img: "https://i.pinimg.com/736x/1e/66/6f/1e666ffe8807bd3df879cc175662f65a.jpg",
+        description: "The 'Princess of Hill Stations', known for its misty weather, star-shaped lake, and lush forests.",
+        bestTime: "April to June, September to October",
+        details: {
+            fullDescription: "Kodaikanal ('The Gift of the Forest') is defined by its beautiful Kodaikanal Lake and surrounding Palani Hills. It has a cooler climate and is a popular honeymoon destination.",
+            historicalSignificance: "Founded by American missionaries in 1845, it retains a charm influenced by its missionary past, particularly in its architecture and schools.",
+            famousFood: [
+                { name: "Homemade Chocolates", image: "https://i.pinimg.com/736x/05/9f/cf/059fcf74abe7424e9370d17f8ee18f5f.jpg" },
+                { name: "Pear/Plum/Peach Jams", image: "https://i.pinimg.com/1200x/8d/04/f0/8d04f0489e866cf3f040ac320b7d3f49.jpg" },
+                { name: "Masala Bhajji", image: "https://i.pinimg.com/736x/3e/c6/14/3ec6149fe3ff7b7cfbe3b13542938a7f.jpg" },
+                { name: "Hot Tea", image: "https://i.pinimg.com/736x/d7/e0/c6/d7e0c63591c848e12c31b756bf950c4c.jpg" },
+                { name: "Cheese and Mushroom Omelette", image: "https://i.pinimg.com/736x/ef/b9/89/efb98926f1346476beefb05daea61e2e.jpg" },
+                { name: "Veggie Burgers", image: "https://i.pinimg.com/736x/b3/4e/d4/b34ed4b00a3dd297cd6c850133e3936c.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Kodaikanal Lake", image: "https://i.pinimg.com/736x/bb/b8/d0/bbb8d0814a994123c81b2a1a043a4f04.jpg" },
+                { name: "Coaker's Walk", image: "https://i.pinimg.com/1200x/2c/aa/88/2caa88f222ed8c7b7f6c35da39c88aa3.jpg" },
+                { name: "Pillar Rocks", image: "https://i.pinimg.com/736x/dd/7f/28/dd7f28464968cea5bb2dd65078b1dd0f.jpg" },
+                { name: "Bear Shola Falls", image: "https://i.pinimg.com/736x/7a/3a/83/7a3a83a05d55ba94055b285615d93588.jpg" }
+            ]
+        },
+        keywords: ["Kodaikanal", "princess", "lake", "misty"]
+      },
+      {
+        name: "Yercaud",
+        category: "HILL STATIONS",
+        location: "Salem District",
+        img: "https://i.pinimg.com/1200x/9e/5c/42/9e5c42a42223dc98623a1b27025aae75.jpg",
+        description: "Nestled in the Shevaroy Hills, known for its pleasant climate, coffee plantations, and the Emerald Lake.",
+        bestTime: "October to June",
+        details: generateSmartDetails("Yercaud", "HILL STATIONS", "Salem District"),
+        keywords: ["Yercaud", "coffee+plantation", "emerald+lake", "serene"]
+      },
+      {
+        name: "Coonoor",
+        category: "HILL STATIONS",
+        location: "Nilgiris District",
+        img: "https://i.pinimg.com/736x/9f/60/f3/9f60f3d45e6402aa8387a15b6dacf2f6.jpg",
+        description: "A quieter alternative to Ooty, famous for Sim's Park and the stunning panoramic views of the Nilgiris.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Coonoor", "HILL STATIONS", "Nilgiris District"),
+        keywords: ["Coonoor", "tea+gardens", "sim's+park", "nilgiris"]
+      },
+      {
+        name: "Kotagiri",
+        category: "HILL STATIONS",
+        location: "Nilgiris District",
+        img: "https://i.pinimg.com/1200x/ca/98/4f/ca984f70eef49dc62baa4bc752b0fd62.jpg",
+        description: "The oldest and smallest of the Nilgiri hill stations, known for its trekking trails and Catherine Falls.",
+        bestTime: "December to May",
+        details: generateSmartDetails("Kotagiri", "HILL STATIONS", "Nilgiris District"),
+        keywords: ["Kotagiri", "trekking", "catherine+falls", "tea+estates"]
+      },
+      {
+        name: "Valparai",
+        category: "HILL STATIONS",
+        location: "Coimbatore District",
+        img: "https://i.pinimg.com/736x/e7/0a/4a/e70a4ae6fca73459b56e87809063ad9a.jpg",
+        description: "Surrounded by dense forest and vast tea estates in the Anamalai mountains, a great spot for wildlife enthusiasts.",
+        bestTime: "September to March",
+        details: generateSmartDetails("Valparai", "HILL STATIONS", "Coimbatore District"),
+        keywords: ["Valparai", "tea+estates", "wildlife", "anamalai"]
+      },
+      {
+        name: "Meghamalai (Hill Station)",
+        category: "HILL STATIONS",
+        location: "Theni District",
+        img: "https://i.pinimg.com/736x/07/6a/29/076a2984a71aa0713937cf080f6338e2.jpg",
+        description: "The High Wavy Mountains, offering unpolluted nature, misty peaks, and spectacular viewpoints.",
+        bestTime: "October to May",
+        details: generateSmartDetails("Meghamalai (Hill Station)", "HILL STATIONS", "Theni District"),
+        keywords: ["Meghamalai", "misty", "viewpoints", "nature"]
+      },
+      {
+        name: "Yelagiri",
+        category: "HILL STATIONS",
+        location: "Vellore District",
+        img: "https://i.pinimg.com/736x/87/4b/f8/874bf85c720e78bc0eedc8865c9e003e.jpg",
+        description: "A small hill station known for its simple charms, Punganoor Lake, and various adventure sports activities.",
+        bestTime: "November to February",
+        details: generateSmartDetails("Yelagiri", "HILL STATIONS", "Vellore District"),
+        keywords: ["Yelagiri", "adventure", "lake", "trekking"]
+      },
+
+      // 4. COSTAL (8) - Generated Details
+      {
+        name: "Chennai Coast",
+        category: "COSTAL",
+        location: "Chennai",
+        img: "https://i.pinimg.com/736x/47/78/bf/4778bf7ab90c97b43432f6017b6fe325.jpg",
+        description: "The bustling capital and a major urban center with a significant coastline, home to Marina Beach.",
+        bestTime: "November to February",
+        details: generateSmartDetails("Chennai Coast", "COSTAL", "Chennai"),
+        keywords: ["Chennai", "urban", "port", "capital"]
+      },
+      {
+        name: "Kanyakumari Coast",
+        category: "COSTAL",
+        location: "Kanyakumari",
+        img: "https://i.pinimg.com/736x/b8/24/01/b82401a74f4e640f8cc322e541b2f3ec.jpg",
+        description: "The confluence of three seas (Indian Ocean, Bay of Bengal, and Arabian Sea).",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "The tip of mainland India, the coastal region of Kanyakumari is unique for being the spot where you can see the sun rise and set over the water, thanks to the confluence of three major water bodies.",
+            historicalSignificance: "A major religious and spiritual center, historically it was a key port for ancient dynasties and a prominent trading point.",
+            famousFood: [
+                { name: "Coastal Fish Curry", image: "https://i.pinimg.com/736x/bc/32/9a/bc329afa19cfcc49250fdde8774fed1d.jpg" },
+                { name: "Tapioca dishes", image: "https://i.pinimg.com/1200x/38/bc/79/38bc79523835231a0b4298014102bb13.jpg" },
+                { name: "Ayira Meen Kuzhambu", image: "https://i.pinimg.com/736x/ae/08/09/ae080941bc90c51d6ef5aaf9504123d7.jpg" },
+                { name: "Pazham Pori", image: "https://i.pinimg.com/1200x/e3/9e/89/e39e899e4ef4218654d2332626a581ca.jpg" },
+                { name: "Sea Food Platter", image: "https://i.pinimg.com/736x/d6/76/57/d6765701e698f089087306fcf69abe3e.jpg" },
+                { name: "Nungu Sarbath", image: "https://i.pinimg.com/736x/26/fb/66/26fb66417e8f59a2ef9a0f0d1c64405c.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Vivekananda Rock Memorial", image: "https://i.pinimg.com/1200x/73/32/b8/7332b8aa89dd1ce83aceea6e1812d685.jpg" },
+                { name: "Thiruvalluvar Statue", image: "https://i.pinimg.com/736x/61/0b/f9/610bf9d10cebfba6af06687dcc2baa30.jpg" },
+                { name: "Kumari Amman Temple", image: "https://i.pinimg.com/736x/ee/a3/b6/eea3b6248d33644f159a190db2d9f1ef.jpg" },
+                { name: "Padmanabhapuram Palace", image: "https://i.pinimg.com/736x/b3/d2/0b/b3d20b9228378def602f977198cbe5c0.jpg" }
+            ]
+        },
+        keywords: ["Kanyakumari", "confluence", "vivekananda", "seas"]
+      },
+      {
+        name: "Cuddalore Coast",
+        category: "COSTAL",
+        location: "Cuddalore",
+        img: "https://i.pinimg.com/1200x/fb/0e/a2/fb0ea2956f89e14b57992ad12c414895.jpg",
+        description: "Coastal district famous for the Pichavaram mangrove forests and the tranquil Silver Beach.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Cuddalore Coast", "COSTAL", "Cuddalore"),
+        keywords: ["Cuddalore", "mangrove", "silver+beach", "fishing"]
+      },
+      {
+        name: "Nagapattinam Coast",
+        category: "COSTAL",
+        location: "Nagapattinam",
+        img: "https://i.pinimg.com/1200x/11/2e/b4/112eb4e4f24a1caea3df743cce0f08e4.jpg",
+        description: "Situated along the Coromandel Coast and known for the ancient Velankanni Church and a historic major port.",
+        bestTime: "November to March",
+        details: generateSmartDetails("Nagapattinam Coast", "COSTAL", "Nagapattinam"),
+        keywords: ["Nagapattinam", "coromandel", "velankanni", "port"]
+      },
+      {
+        name: "Ramanathapuram Coast",
+        category: "COSTAL",
+        location: "Ramanathapuram",
+        img: "https://i.pinimg.com/1200x/5b/ba/0d/5bba0d582b54f2aa3b394d666be20144.jpg",
+        description: "Famous for the Pamban Island, Dhanushkodi, and being a gateway to the Gulf of Mannar Biosphere Reserve.",
+        bestTime: "October to April",
+        details: generateSmartDetails("Ramanathapuram Coast", "COSTAL", "Ramanathapuram"),
+        keywords: ["Ramanathapuram", "gulf+of+mannar", "dhanushkodi", "pamban"]
+      },
+      {
+        name: "Thoothukudi (Tuticorin) Coast",
+        category: "COSTAL",
+        location: "Thoothukudi",
+        img: "https://i.pinimg.com/1200x/3e/59/3c/3e593cbe369db39532ba9d759d71892d.jpg",
+        description: "A major port city on the Gulf of Mannar, historically known for pearl diving and shipping.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Thoothukudi (Tuticorin) Coast", "COSTAL", "Thoothukudi"),
+        keywords: ["Thoothukudi", "port+city", "pearl+diving", "gulf+of+mannar"]
+      },
+      {
+        name: "Villupuram Coast",
+        category: "COSTAL",
+        location: "Villupuram",
+        img: "https://i.pinimg.com/1200x/d1/5f/32/d15f32dfc06eb9be94bc51d64d4acb2a.jpg",
+        description: "Shares a coastal boundary with the Bay of Bengal, offering serene and less crowded beach areas.",
+        bestTime: "November to February",
+        details: generateSmartDetails("Villupuram Coast", "COSTAL", "Villupuram"),
+        keywords: ["Villupuram", "serene+beach", "bay+of+bengal"]
+      },
+      {
+        name: "Thanjavur Coast",
+        category: "COSTAL",
+        location: "Thanjavur District",
+        img: "https://i.pinimg.com/736x/e7/09/ab/e709ab5994e149c954bbfb5331991116.jpg",
+        description: "Known for the historical port of Poompuhar, which lies on its coastline, linking it to ancient Chola trade routes.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Thanjavur Coast", "COSTAL", "Thanjavur District"),
+        keywords: ["Thanjavur", "poompuhar", "chola", "trade+route"]
+      },
+
+      // 5. BEACH (8) - Generated Details
+      {
+        name: "Marina Beach",
+        category: "BEACH",
+        location: "Chennai",
+        img: "https://i.pinimg.com/736x/d2/ef/9d/d2ef9da1cae6ea226e1af50fc4f47b1c.jpg",
+        description: "The world's second-longest urban beach stretching 13km along the Bay of Bengal.",
+        bestTime: "October to March",
+        details: {
+            fullDescription: "Marina is the longest natural urban beach in India and the second longest in the world. It is the lifeblood of Chennai, bustling with activity from dawn till dusk.",
+            historicalSignificance: "Developed and formally named during the British Raj. It has been a site for political rallies, cultural events, and independence movements.",
+            famousFood: [
+                { name: "Sundal (Chickpea salad)", image: "https://i.pinimg.com/1200x/2c/b8/58/2cb8585fb35fa75ecec283dd63c3eae7.jpg" },
+                { name: "Milagu Bajji (Chili fritters)", image: "https://i.pinimg.com/736x/e0/ed/00/e0ed0026c0f4f1cf002822c315255d63.jpg" },
+                { name: "Sweet Corn", image: "https://i.pinimg.com/736x/7b/e9/43/7be943a6dbd6660ee57dcd5e5d188f7d.jpg" },
+                { name: "Seafood on the stalls", image: "https://i.pinimg.com/736x/0b/42/7b/0b427b1e0a03fbf8724ab701497a1729.jpg" },
+                { name: "Nungu Sarbath", image: "https://i.pinimg.com/736x/ab/e9/b7/abe9b7f3bff0f80dc084b9e5930c322a.jpg" },
+                { name: "Kulfi", image: "https://i.pinimg.com/1200x/8b/be/31/8bbe312b36c8a2a8d23cf63bc1c32d4b.jpg" }
+            ],
+            nearbyAttractions: [
+                { name: "Light House", image: "https://i.pinimg.com/1200x/fa/01/cd/fa01cd1b745478218dadd244eb87d259.jpg" },
+                { name: "Statue of Mahatma Gandhi", image: "https://i.pinimg.com/1200x/68/f4/e9/68f4e9bb0841292062af04c396f2faf5.jpg" },
+                { name: "Vivekananda House", image: "https://i.pinimg.com/1200x/ae/91/27/ae9127c81c2a861618d5684f47abc86c.jpg" },
+                { name: "Ice House", image: "https://i.pinimg.com/736x/fc/e7/11/fce7117e26047c6ef25bb1a7669a4e5e.jpg" }
+            ]
+        },
+        keywords: ["Chennai", "urban", "long", "vibrant"]
+      },
+      {
+        name: "Mahabalipuram Beach",
+        category: "BEACH",
+        location: "Mahabalipuram",
+        img: "https://i.pinimg.com/736x/54/c6/63/54c66336dae9c9807e40cac279f1e42d.jpg",
+        description: "Culturally rich beach set against the backdrop of UNESCO World Heritage rock-cut temples.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Mahabalipuram Beach", "BEACH", "Mahabalipuram"),
+        keywords: ["Mahabalipuram", "heritage", "unesco", "rock-cut"]
+      },
+      {
+        name: "Kanyakumari Beach",
+        category: "BEACH",
+        location: "Kanyakumari",
+        img: "https://i.pinimg.com/736x/56/d3/37/56d3373ff17c16e66e7f840b979e5c78.jpg",
+        description: "Picturesque beach famous for its unique Triveni Sangam and breathtaking sunrises/sunsets.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Kanyakumari Beach", "BEACH", "Kanyakumari"),
+        keywords: ["Kanyakumari", "sunrise", "sunset", "triveni"]
+      },
+      {
+        name: "Dhanushkodi Beach",
+        category: "BEACH",
+        location: "Ramanathapuram",
+        img: "https://i.pinimg.com/1200x/1a/2c/e5/1a2ce56138a0c630e56da51cecd7426b.jpg",
+        description: "The historic 'Ghost Town' beach where the Bay of Bengal and Indian Ocean meet, featuring haunting ruins.",
+        bestTime: "October to April",
+        details: generateSmartDetails("Dhanushkodi Beach", "BEACH", "Ramanathapuram"),
+        keywords: ["Dhanushkodi", "ghost+town", "ruins", "ocean"]
+      },
+      {
+        name: "Elliot's Beach (Besant Nagar Beach)",
+        category: "BEACH",
+        location: "Chennai",
+        img: "https://i.pinimg.com/1200x/da/91/08/da910894f430afd863a50d57bb7551ea.jpg",
+        description: "A calmer, less crowded alternative to Marina, known for the Schmidt Memorial and its café culture.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Elliot's Beach", "BEACH", "Chennai"),
+        keywords: ["Elliot's", "Besant+Nagar", "cafe", "calm"]
+      },
+      {
+        name: "Covelong Beach",
+        category: "BEACH",
+        location: "Chengalpattu District",
+        img: "https://i.pinimg.com/736x/b2/15/d5/b215d5b132a15bc23d1f22c0b6fb6819.jpg",
+        description: "A relaxing beach and fishing village popular for water sports like windsurfing and surfing.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Covelong Beach", "BEACH", "Chengalpattu District"),
+        keywords: ["Covelong", "water+sports", "fishing", "surfing"]
+      },
+      {
+        name: "Silver Beach",
+        category: "BEACH",
+        location: "Cuddalore",
+        img: "https://i.pinimg.com/736x/72/33/fc/7233fce7d200f9fee0ddb59be89454af.jpg",
+        description: "The second-longest urban beach in Asia, featuring a children's park and tranquil boat rides.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Silver Beach", "BEACH", "Cuddalore"),
+        keywords: ["Silver+Beach", "cuddalore", "long", "boat+rides"]
+      },
+      {
+        name: "Poompuhar Beach",
+        category: "BEACH",
+        location: "Nagapattinam District",
+        img: "https://i.pinimg.com/1200x/ef/f6/e1/eff6e1a56797445aa7b7648dfe17bf71.jpg",
+        description: "Associated with the ancient Chola port city, featuring an art gallery depicting the epic Silapathikaram.",
+        bestTime: "October to March",
+        details: generateSmartDetails("Poompuhar Beach", "BEACH", "Nagapattinam District"),
+        keywords: ["Poompuhar", "chola", "ancient", "silapathikaram"]
+      }
+    ];
+    
+    // ----------------------------------------------------------------------
+    // --- START OF JAVASCRIPT LOGIC (Unchanged from previous response) ---
+    // ----------------------------------------------------------------------
+
+    // Check all entries to ensure they have the 'details' object
+    destinationsData.forEach(dest => {
+        if (!dest.details) {
+            dest.details = generateSmartDetails(dest.name, dest.category, dest.location);
+        }
+    });
+
+    const destinationsGrid = document.getElementById('destinations-grid');
+    const searchInput = document.getElementById('search-input');
+    const categoryFilterBtn = document.getElementById('category-filter-btn');
+    const categoryFilterDropdown = document.getElementById('category-filter-dropdown');
+    const selectedCategoryText = document.getElementById('selected-category-text');
+    const numDestinationsShown = document.getElementById('num-destinations-shown');
+    
+    // --- New DOM elements for page control ---
+    const mainContentGrid = document.getElementById('main-content-grid');
+    const detailsPage = document.getElementById('details-page');
+
+    let currentFilter = 'All'; 
+    let currentSearchTerm = ''; 
+
+    /**
+     * Renders destination cards (main grid view).
+     */
+    function renderDestinations() {
+      let filtered = destinationsData;
+
+      // Apply search filter
+      if (currentSearchTerm) {
+        const lowerCaseSearchTerm = currentSearchTerm.toLowerCase();
+        filtered = filtered.filter(dest =>
+          dest.name.toLowerCase().includes(lowerCaseSearchTerm) ||
+          dest.location.toLowerCase().includes(lowerCaseSearchTerm) ||
+          dest.description.toLowerCase().includes(lowerCaseSearchTerm) ||
+          dest.category.toLowerCase().includes(lowerCaseSearchTerm) ||
+          (dest.keywords && dest.keywords.some(keyword => keyword.toLowerCase().includes(lowerCaseSearchTerm)))
+        );
+      }
+
+      // Apply category filter
+      if (currentFilter !== 'All') {
+        filtered = filtered.filter(dest => dest.category === currentFilter);
+      }
+
+      destinationsGrid.innerHTML = ''; // Clear existing cards
+      numDestinationsShown.textContent = `Showing ${filtered.length} destinations`;
+
+      if (filtered.length === 0) {
+        destinationsGrid.innerHTML = '<p style="text-align: center; color: var(--light-text); font-size: 1.1em;">No destinations found matching your criteria.</p>';
+        return;
+      }
+
+      filtered.forEach(dest => {
+        const card = document.createElement('div');
+        card.classList.add('destination-card');
+        card.innerHTML = `
+          <div class="card-image-wrapper">
+            <img src="${dest.img}" alt="${dest.name}" class="card-image">
+            <span class="card-category-tag">${dest.category}</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3>${dest.name}</h3>
+              <p class="card-location"><i class="fas fa-map-marker-alt"></i> ${dest.location}</p>
+              <p class="card-description">${dest.description}</p>
+            </div>
+            <div>
+              <p class="card-meta"><i class="far fa-clock"></i> Best time: ${dest.bestTime}</p>
+              <button class="explore-btn" data-destination="${dest.name}">
+                Explore Destination <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        destinationsGrid.appendChild(card);
+      });
+      
+      // Add event listeners for the new buttons
+      document.querySelectorAll('.explore-btn').forEach(button => {
+          button.addEventListener('click', (e) => {
+              const destName = e.currentTarget.getAttribute('data-destination');
+              showDetails(destName);
+          });
+      });
+    }
+
+    /**
+     * Switches to the main grid view.
+     */
+    function goBack() {
+        mainContentGrid.style.display = 'block';
+        detailsPage.style.display = 'none';
+        document.getElementById('main-hero').style.display = 'block';
+        document.getElementById('main-search-filter').style.display = 'flex';
+        // Scroll to top of grid
+        window.scrollTo(0, 0);
+    }
+
+
+    /**
+     * Switches to the details view and populates it with destination data.
+     * @param {string} destinationName - The name of the destination to display.
+     */
+    function showDetails(destinationName) {
+        const dest = destinationsData.find(d => d.name === destinationName);
+
+        if (!dest || !dest.details) {
+            detailsPage.innerHTML = `<button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back to Destinations</button><h2>Error</h2><p>Destination details not found.</p>`;
+            return;
+        }
+
+        const details = dest.details;
+        const fullDescription = details.fullDescription || dest.description;
+        const historicalSignificance = details.historicalSignificance || "Historical significance details are being compiled for this location.";
+        const famousFood = details.famousFood || [{ name: "Local Cuisine", image: getPlaceholderImage("Local Cuisine") }];
+        const nearbyAttractions = details.nearbyAttractions || [{ name: "Local attractions", image: getPlaceholderImage("Local Attractions") }];
+
+        // Helper function to convert array of objects to list HTML with images
+        const createListWithImagesHTML = (items) => `
+            <ul>
+                ${items.map(item => `
+                    <li>
+                        <img src="${item.image}" alt="${item.name}">
+                        <span>${item.name}</span>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
+
+        detailsPage.innerHTML = `
+            <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back to Destinations</button>
+            <div class="header-image-wrapper" style="background: url('${dest.img}') no-repeat center center/cover; height: 300px; border-radius: 8px; margin-bottom: 20px;"></div>
+            <h2>${dest.name} <span style="font-size: 0.6em; color: var(--secondary-orange);">(${dest.location})</span></h2>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-info-circle"></i> About ${dest.name}</h3>
+                <p>${fullDescription}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-landmark"></i> Historical Significance</h3>
+                <p>${historicalSignificance}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-utensils"></i> Famous Local Food</h3>
+                ${createListWithImagesHTML(famousFood)}
+            </div>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-mountain"></i> Nearby Attractions</h3>
+                ${createListWithImagesHTML(nearbyAttractions)}
+            </div>
+        `;
+
+        // --- Toggle view ---
+        document.getElementById('main-hero').style.display = 'none';
+        document.getElementById('main-search-filter').style.display = 'none';
+        mainContentGrid.style.display = 'none';
+        detailsPage.style.display = 'block';
+        
+        // Scroll to the top of the detail page
+        window.scrollTo(0, 0);
+    }
+
+
+    /**
+     * Populates the category filter dropdown and sets up event listeners.
+     */
+    function setupCategoryFilters() {
+      const uniqueCategories = ['All', ...new Set(destinationsData.map(d => d.category))].sort();
+
+      categoryFilterDropdown.innerHTML = '';
+      uniqueCategories.forEach(category => {
+        const listItem = document.createElement('li');
+        listItem.textContent = category === 'All' ? 'All Categories' : category;
+        listItem.setAttribute('data-category', category);
+        if (category === currentFilter) {
+          listItem.classList.add('selected');
+        }
+        categoryFilterDropdown.appendChild(listItem);
+      });
+
+      categoryFilterBtn.addEventListener('click', () => {
+        categoryFilterDropdown.classList.toggle('show');
+        categoryFilterBtn.classList.toggle('active-filter');
+      });
+
+      categoryFilterDropdown.addEventListener('click', (event) => {
+        const selectedLi = event.target.closest('li');
+        if (selectedLi) {
+          const newCategory = selectedLi.getAttribute('data-category');
+          currentFilter = newCategory;
+          selectedCategoryText.textContent = newCategory === 'All' ? 'All Categories' : newCategory;
+          
+          document.querySelectorAll('#category-filter-dropdown li').forEach(li => li.classList.remove('selected'));
+          selectedLi.classList.add('selected');
+
+          categoryFilterDropdown.classList.remove('show');
+          categoryFilterBtn.classList.remove('active-filter');
+          renderDestinations();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!categoryFilterBtn.contains(event.target) && !categoryFilterDropdown.contains(event.target)) {
+          categoryFilterDropdown.classList.remove('show');
+          categoryFilterBtn.classList.remove('active-filter');
+        }
+      });
+    }
+
+    // Event listener for search input
+    searchInput.addEventListener('input', (event) => {
+      currentSearchTerm = event.target.value;
+      renderDestinations();
+    });
+
+    // Initial setup and render
+    setupCategoryFilters();
+    renderDestinations();
+  </script>
+
+</body>
+</html>
